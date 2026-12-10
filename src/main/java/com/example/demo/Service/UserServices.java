@@ -27,7 +27,7 @@ public class UserServices {
     }
 
     public String getUser(int id) {
-        return "user " + id;
+        return this.userRepository.findById(id);
     }
 
     public String deleteUser(int id) {
