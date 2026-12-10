@@ -11,7 +11,7 @@ import java.util.List;
 @RequestMapping("/users")
 public class UserController {
 
-    private final  UserServices userServices;
+    private final UserServices userServices;
 
     public UserController(UserServices userServices) {
         this.userServices = userServices;

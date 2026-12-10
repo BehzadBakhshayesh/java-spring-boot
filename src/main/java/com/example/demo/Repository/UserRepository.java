@@ -21,8 +21,8 @@ public class UserRepository {
         return users;
     }
 
-    public  String findById(int id){
-        return  "user "+ id;
+    public String findById(int id) {
+        return "user " + id;
     }
 
 
