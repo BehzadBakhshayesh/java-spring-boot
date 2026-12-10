@@ -4,6 +4,8 @@ import com.example.demo.Service.UserServices;
 import org.springframework.web.bind.annotation.*;
 import com.example.demo.dto.UserRequest;
 
+import java.util.List;
+
 
 @RestController
 @RequestMapping("/users")
@@ -21,7 +23,7 @@ public class UserController {
     }
 
     @GetMapping
-    public String getUserList() {
+    public List<UserRequest> getUserList() {
         return this.userServices.getUserList();
     }
 
@@ -36,7 +38,7 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    public String editUser(
+    public UserRequest editUser(
             @PathVariable int id,
             @RequestBody UserRequest request) {
         return this.userServices.editUser(id, request);
