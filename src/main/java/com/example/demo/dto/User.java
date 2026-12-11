@@ -1,7 +1,7 @@
 
 package com.example.demo.dto;
 
-public class UserRequest {
+public class User {
 
     private String name;
     private String email;

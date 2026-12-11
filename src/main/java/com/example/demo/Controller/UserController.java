@@ -2,7 +2,7 @@ package com.example.demo.Controller;
 
 import com.example.demo.Service.UserServices;
 import org.springframework.web.bind.annotation.*;
-import com.example.demo.dto.UserRequest;
+import com.example.demo.dto.User;
 
 import java.util.List;
 
@@ -18,17 +18,17 @@ public class UserController {
     }
 
     @PostMapping
-    public UserRequest createUser(@RequestBody UserRequest request) {
+    public User createUser(@RequestBody User request) {
         return this.userServices.createUser(request);
     }
 
     @GetMapping
-    public List<UserRequest> getUserList() {
+    public List<User> getUserList() {
         return this.userServices.getUserList();
     }
 
     @GetMapping("/{id}")
-    public UserRequest getUser(@PathVariable int id) {
+    public User getUser(@PathVariable int id) {
         return this.userServices.getUser(id);
     }
 
@@ -38,9 +38,9 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    public UserRequest editUser(
+    public User editUser(
             @PathVariable int id,
-            @RequestBody UserRequest request) {
+            @RequestBody User request) {
         return this.userServices.editUser(id, request);
     }
 }

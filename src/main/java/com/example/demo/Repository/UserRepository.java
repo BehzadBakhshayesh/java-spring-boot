@@ -1,6 +1,6 @@
 package com.example.demo.Repository;
 
-import com.example.demo.dto.UserRequest;
+import com.example.demo.dto.User;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -9,19 +9,19 @@ import java.util.List;
 @Repository
 public class UserRepository {
 
-    private final List<UserRequest> users = new ArrayList<>();
+    private final List<User> users = new ArrayList<>();
 
 
-    public UserRequest save(UserRequest user) {
+    public User save(User user) {
         users.add(user);
         return user;
     }
 
-    public List<UserRequest> findAll() {
+    public List<User> findAll() {
         return users;
     }
 
-    public UserRequest findById(int id) {
+    public User findById(int id) {
         if (id < 0 || id >= users.size()) {
             return null;
         }
@@ -35,7 +35,7 @@ public class UserRepository {
         users.remove(id);
         return true;
     }
-    public UserRequest update(int id, UserRequest request) {
+    public User update(int id, User request) {
         if (id < 0 || id >= users.size()) {
             return null;
         }
