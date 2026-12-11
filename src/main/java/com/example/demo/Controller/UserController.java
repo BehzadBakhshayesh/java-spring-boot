@@ -28,12 +28,12 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public String getUser(@PathVariable int id) {
+    public UserRequest getUser(@PathVariable int id) {
         return this.userServices.getUser(id);
     }
 
     @DeleteMapping("/{id}")
-    public String deleteUser(@PathVariable int id) {
+    public boolean deleteUser(@PathVariable int id) {
         return this.userServices.deleteUser(id);
     }
 

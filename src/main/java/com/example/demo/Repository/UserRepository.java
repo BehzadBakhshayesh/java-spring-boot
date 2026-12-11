@@ -21,9 +21,25 @@ public class UserRepository {
         return users;
     }
 
-    public String findById(int id) {
-        return "user " + id;
+    public UserRequest findById(int id) {
+        if (id < 0 || id >= users.size()) {
+            return null;
+        }
+        return users.get(id);
     }
 
-
+    public boolean deleteById(int id) {
+        if (id < 0 || id >= users.size()) {
+            return false;
+        }
+        users.remove(id);
+        return true;
+    }
+    public UserRequest update(int id, UserRequest request) {
+        if (id < 0 || id >= users.size()) {
+            return null;
+        }
+        users.set(id, request);
+        return request;
+    }
 }

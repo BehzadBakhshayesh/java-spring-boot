@@ -26,15 +26,15 @@ public class UserServices {
         return this.userRepository.findAll();
     }
 
-    public String getUser(int id) {
+    public UserRequest getUser(int id) {
         return this.userRepository.findById(id);
     }
 
-    public String deleteUser(int id) {
-        return "delete " + id;
+    public boolean deleteUser(int id) {
+        return this.userRepository.deleteById(id);
     }
 
     public UserRequest editUser(int id, UserRequest request) {
-        return request;
+        return this.userRepository.update(id, request);
     }
 }
