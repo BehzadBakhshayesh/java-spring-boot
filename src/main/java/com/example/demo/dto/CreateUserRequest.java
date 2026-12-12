@@ -1,9 +1,15 @@
 
 package com.example.demo.dto;
 
-public class CreateUserRequest {
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
+public class CreateUserRequest {
+    @NotBlank
     private String name;
+
+    @NotBlank
+    @Email
     private String email;
 
     public String getName() {

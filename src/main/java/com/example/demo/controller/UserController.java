@@ -1,9 +1,11 @@
 package com.example.demo.controller;
 
 import com.example.demo.dto.CreateUserRequest;
+import com.example.demo.dto.UpdateUserRequest;
 import com.example.demo.service.UserServices;
 import org.springframework.web.bind.annotation.*;
 import com.example.demo.dto.UserDto;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -19,7 +21,7 @@ public class UserController {
     }
 
     @PostMapping
-    public UserDto createUser(@RequestBody CreateUserRequest request) {
+    public UserDto createUser(@Valid @RequestBody CreateUserRequest request) {
         return this.userServices.createUser(request);
     }
     @GetMapping
@@ -40,7 +42,7 @@ public class UserController {
     @PutMapping("/{id}")
     public UserDto editUser(
             @PathVariable int id,
-            @RequestBody UserDto request) {
+            @Valid @RequestBody UpdateUserRequest request) {
         return this.userServices.editUser(id, request);
     }
 }

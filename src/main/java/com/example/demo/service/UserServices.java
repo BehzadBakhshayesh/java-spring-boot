@@ -2,6 +2,7 @@
 package com.example.demo.service;
 
 import com.example.demo.dto.CreateUserRequest;
+import com.example.demo.dto.UpdateUserRequest;
 import com.example.demo.entity.UserEntity;
 import com.example.demo.repository.UserRepository;
 import com.example.demo.dto.UserDto;
@@ -17,16 +18,9 @@ public class UserServices {
         this.userRepository = userRepository;
     }
 
-    private UserEntity toEntity(UserDto dto) {
-        UserEntity entity = new UserEntity();
-        entity.setName(dto.getName());
-        entity.setEmail(dto.getEmail());
-        return entity;
-    }
 
     private UserDto toDto(UserEntity entity) {
         UserDto dto = new UserDto();
-
         dto.setId(entity.getId());
         dto.setName(entity.getName());
         dto.setEmail(entity.getEmail());
@@ -68,7 +62,7 @@ public class UserServices {
         return true;
     }
 
-    public UserDto editUser(int id, UserDto request) {
+    public UserDto editUser(int id, UpdateUserRequest request) {
         return userRepository.findById(id).map(user -> {
                     user.setName(request.getName());
                     user.setEmail(request.getEmail());
