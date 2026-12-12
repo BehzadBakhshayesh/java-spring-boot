@@ -1,5 +1,6 @@
 package com.example.demo.controller;
 
+import com.example.demo.dto.ApiResponse;
 import com.example.demo.dto.CreateUserRequest;
 import com.example.demo.dto.UpdateUserRequest;
 import com.example.demo.service.UserServices;
@@ -21,17 +22,44 @@ public class UserController {
     }
 
     @PostMapping
-    public UserDto createUser(@Valid @RequestBody CreateUserRequest request) {
-        return this.userServices.createUser(request);
+    public ApiResponse<UserDto> createUser( @Valid @RequestBody CreateUserRequest request) {
+
+        UserDto user = userServices.createUser(request);
+
+        ApiResponse<UserDto> response = new ApiResponse<>();
+
+        response.setSuccess(true);
+        response.setMessage("User created successfully");
+        response.setData(user);
+
+        return response;
     }
+
     @GetMapping
-    public List<UserDto> getUserList() {
-        return this.userServices.getUserList();
+    public ApiResponse<List<UserDto>> getUserList() {
+
+        List<UserDto> users = this.userServices.getUserList();
+
+        ApiResponse<List<UserDto>> response = new ApiResponse<>();
+        response.setSuccess(true);
+        response.setMessage("Users retrieved successfully");
+        response.setData(users);
+
+        return response;
     }
 
     @GetMapping("/{id}")
-    public UserDto getUser(@PathVariable int id) {
-        return this.userServices.getUser(id);
+    public ApiResponse<UserDto> getUser(@PathVariable int id) {
+        UserDto user = this.userServices.getUser(id);
+
+        ApiResponse<UserDto> response = new ApiResponse<>();
+
+        response.setSuccess(true);
+        response.setMessage("User retrieved successfully");
+        response.setData(user);
+
+        return response;
+
     }
 
     @DeleteMapping("/{id}")
