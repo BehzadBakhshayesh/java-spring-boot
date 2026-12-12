@@ -1,5 +1,6 @@
 package com.example.demo.controller;
 
+import com.example.demo.dto.CreateUserRequest;
 import com.example.demo.service.UserServices;
 import org.springframework.web.bind.annotation.*;
 import com.example.demo.dto.UserDto;
@@ -18,10 +19,9 @@ public class UserController {
     }
 
     @PostMapping
-    public UserDto createUser(@RequestBody UserDto request) {
+    public UserDto createUser(@RequestBody CreateUserRequest request) {
         return this.userServices.createUser(request);
     }
-
     @GetMapping
     public List<UserDto> getUserList() {
         return this.userServices.getUserList();

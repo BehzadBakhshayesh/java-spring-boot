@@ -1,6 +1,7 @@
 
 package com.example.demo.service;
 
+import com.example.demo.dto.CreateUserRequest;
 import com.example.demo.entity.UserEntity;
 import com.example.demo.repository.UserRepository;
 import com.example.demo.dto.UserDto;
@@ -10,7 +11,6 @@ import java.util.List;
 
 @Service
 public class UserServices {
-
     private final UserRepository userRepository;
 
     public UserServices(UserRepository userRepository) {
@@ -26,15 +26,23 @@ public class UserServices {
 
     private UserDto toDto(UserEntity entity) {
         UserDto dto = new UserDto();
+
         dto.setId(entity.getId());
         dto.setName(entity.getName());
         dto.setEmail(entity.getEmail());
+
+        System.out.println("Entity ID: " + entity.getId());
+        System.out.println("DTO ID: " + dto.getId());
+
         return dto;
     }
 
-    public UserDto createUser(UserDto request) {
-        UserEntity savedEntity =
-                userRepository.save(toEntity(request));
+    public UserDto createUser(CreateUserRequest request) {
+        UserEntity entity = new UserEntity();
+        entity.setName(request.getName());
+        entity.setEmail(request.getEmail());
+
+        UserEntity savedEntity = userRepository.save(entity);
 
         return toDto(savedEntity);
     }
@@ -42,12 +50,14 @@ public class UserServices {
     public List<UserDto> getUserList() {
         return userRepository.findAll()
                 .stream()
-                .map(this::toDto)
+                .map(user -> this.toDto(user))
                 .toList();
     }
 
     public UserDto getUser(int id) {
-        return userRepository.findById(id).map(this::toDto).orElse(null);
+        return userRepository.findById(id)
+                .map(user -> this.toDto(user))
+                .orElse(null);
     }
 
     public boolean deleteUser(int id) {
