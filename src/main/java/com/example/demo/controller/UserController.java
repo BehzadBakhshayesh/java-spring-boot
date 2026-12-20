@@ -4,6 +4,8 @@ import com.example.demo.dto.ApiResponse;
 import com.example.demo.dto.CreateUserRequest;
 import com.example.demo.dto.UpdateUserRequest;
 import com.example.demo.service.UserServices;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.example.demo.dto.UserDto;
 import jakarta.validation.Valid;
@@ -20,6 +22,7 @@ public class UserController {
     public UserController(UserServices userServices) {
         this.userServices = userServices;
     }
+
 
     @PostMapping
     public ApiResponse<UserDto> createUser( @Valid @RequestBody CreateUserRequest request) {
@@ -41,6 +44,7 @@ public class UserController {
         List<UserDto> users = this.userServices.getUserList();
 
         ApiResponse<List<UserDto>> response = new ApiResponse<>();
+
         response.setSuccess(true);
         response.setMessage("Users retrieved successfully");
         response.setData(users);
@@ -63,8 +67,11 @@ public class UserController {
     }
 
     @DeleteMapping("/{id}")
-    public boolean deleteUser(@PathVariable int id) {
-        return this.userServices.deleteUser(id);
+    public ResponseEntity<Void> deleteUser(@PathVariable int id) {
+         this.userServices.deleteUser(id);
+
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+
     }
 
     @PutMapping("/{id}")

@@ -4,6 +4,7 @@ package com.example.demo.service;
 import com.example.demo.dto.CreateUserRequest;
 import com.example.demo.dto.UpdateUserRequest;
 import com.example.demo.entity.UserEntity;
+import com.example.demo.exception.UserNotFoundException;
 import com.example.demo.repository.UserRepository;
 import com.example.demo.dto.UserDto;
 import org.springframework.stereotype.Service;
@@ -25,10 +26,11 @@ public class UserServices {
         dto.setName(entity.getName());
         dto.setEmail(entity.getEmail());
 
-        System.out.println("Entity ID: " + entity.getId());
-        System.out.println("DTO ID: " + dto.getId());
-
         return dto;
+    }
+
+    private UserEntity findUserById(int id){
+        return this.userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
     }
 
     public UserDto createUser(CreateUserRequest request) {
@@ -36,39 +38,50 @@ public class UserServices {
         entity.setName(request.getName());
         entity.setEmail(request.getEmail());
 
-        UserEntity savedEntity = userRepository.save(entity);
+        UserEntity savedEntity = this.userRepository.save(entity);
 
         return toDto(savedEntity);
     }
 
     public List<UserDto> getUserList() {
-        return userRepository.findAll()
+        return this.userRepository.findAll()
                 .stream()
-                .map(user -> this.toDto(user))
+                .map(this::toDto)
+                .toList();
+    }
+
+
+    public List<String> getUserEmails() {
+        return this.userRepository.findAll()
+                .stream()
+                .map(UserEntity::getEmail)
                 .toList();
     }
 
     public UserDto getUser(int id) {
-        return userRepository.findById(id)
-                .map(user -> this.toDto(user))
-                .orElse(null);
+        UserEntity user = this.findUserById(id);
+        return toDto(user);
     }
 
-    public boolean deleteUser(int id) {
-        if (!userRepository.existsById(id)) {
-            return false;
-        }
-        userRepository.deleteById(id);
-        return true;
+    public void deleteUser(int id) {
+
+        UserEntity user = this.findUserById(id);
+
+        this.userRepository.delete(user);
     }
 
     public UserDto editUser(int id, UpdateUserRequest request) {
-        return userRepository.findById(id).map(user -> {
-                    user.setName(request.getName());
-                    user.setEmail(request.getEmail());
-                    UserEntity updated = userRepository.save(user);
-                    return toDto(updated);
-                })
-                .orElse(null);
+
+        UserEntity user = this.findUserById(id);
+
+        user.setName(request.getName());
+        user.setEmail(request.getEmail());
+
+        UserEntity updated = this.userRepository.save(user);
+        return toDto(updated);
+
+
     }
+
+
 }
