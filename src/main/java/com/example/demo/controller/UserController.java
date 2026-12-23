@@ -9,6 +9,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.example.demo.dto.UserDto;
 import jakarta.validation.Valid;
+import com.example.demo.dto.ErrorResponse;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+
 
 import java.util.List;
 
@@ -25,7 +30,7 @@ public class UserController {
 
 
     @PostMapping
-    public ApiResponse<UserDto> createUser( @Valid @RequestBody CreateUserRequest request) {
+    public ResponseEntity<ApiResponse<UserDto>> createUser(@Valid @RequestBody CreateUserRequest request) {
 
         UserDto user = userServices.createUser(request);
 
@@ -35,7 +40,7 @@ public class UserController {
         response.setMessage("User created successfully");
         response.setData(user);
 
-        return response;
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping
@@ -52,6 +57,21 @@ public class UserController {
         return response;
     }
 
+    @ApiResponses({
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(
+                    responseCode = "200",
+                    description = "User retrieved successfully",
+                    useReturnTypeSchema = true
+            ),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(
+                    responseCode = "404",
+                    description = "User not found",
+                    content = @Content(
+                            mediaType = "application/json",
+                            schema = @Schema(implementation = ErrorResponse.class)
+                    )
+            )
+    })
     @GetMapping("/{id}")
     public ApiResponse<UserDto> getUser(@PathVariable int id) {
         UserDto user = this.userServices.getUser(id);
@@ -68,16 +88,23 @@ public class UserController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteUser(@PathVariable int id) {
-         this.userServices.deleteUser(id);
+        this.userServices.deleteUser(id);
 
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
 
     }
 
     @PutMapping("/{id}")
-    public UserDto editUser(
+    public ApiResponse<UserDto> editUser(
             @PathVariable int id,
             @Valid @RequestBody UpdateUserRequest request) {
-        return this.userServices.editUser(id, request);
+
+        ApiResponse<UserDto> response = new ApiResponse<>();
+
+        response.setSuccess(true);
+        response.setMessage("User updated successfully");
+        response.setData(this.userServices.editUser(id, request));
+
+        return response;
     }
 }
