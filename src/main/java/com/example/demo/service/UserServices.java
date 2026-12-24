@@ -45,10 +45,22 @@ public class UserServices {
 
         return toDto(savedEntity);
     }
-
     @Transactional(readOnly = true)
-    public Page<UserDto> getUsers(Pageable pageable) {
-        return this.userRepository.findAll(pageable)
+    public Page<UserDto> getUsers(String search, Pageable pageable) {
+
+        if (search == null || search.isBlank()) {
+            return this.userRepository.findAll(pageable)
+                    .map(this::toDto);
+        }
+
+        search = search.trim();
+
+        return this.userRepository
+                .findByNameContainingIgnoreCaseOrEmailContainingIgnoreCase(
+                        search,
+                        search,
+                        pageable
+                )
                 .map(this::toDto);
     }
 

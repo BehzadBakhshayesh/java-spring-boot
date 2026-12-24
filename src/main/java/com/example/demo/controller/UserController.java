@@ -44,9 +44,12 @@ public class UserController {
     }
 
     @GetMapping
-    public ApiResponse<Page<UserDto>> getUserList(Pageable pageable) {
+    public ApiResponse<Page<UserDto>> getUserList(
+            @RequestParam(required = false) String search,
+            Pageable pageable
+    ) {
 
-        Page<UserDto> users = this.userServices.getUsers(pageable);
+        Page<UserDto> users = this.userServices.getUsers(search, pageable);
 
         ApiResponse<Page<UserDto>> response = new ApiResponse<>();
         response.setSuccess(true);
