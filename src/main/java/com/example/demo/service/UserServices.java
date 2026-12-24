@@ -7,9 +7,11 @@ import com.example.demo.entity.UserEntity;
 import com.example.demo.exception.UserNotFoundException;
 import com.example.demo.repository.UserRepository;
 import com.example.demo.dto.UserDto;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 
 @Service
 public class UserServices {
@@ -33,6 +35,7 @@ public class UserServices {
         return this.userRepository.findById(id).orElseThrow(() -> new UserNotFoundException(id));
     }
 
+    @Transactional
     public UserDto createUser(CreateUserRequest request) {
         UserEntity entity = new UserEntity();
         entity.setName(request.getName());
@@ -43,33 +46,25 @@ public class UserServices {
         return toDto(savedEntity);
     }
 
-    public List<UserDto> getUserList() {
-        return this.userRepository.findAll()
-                .stream()
-                .map(this::toDto)
-                .toList();
+    @Transactional(readOnly = true)
+    public Page<UserDto> getUsers(Pageable pageable) {
+        return this.userRepository.findAll(pageable)
+                .map(this::toDto);
     }
 
-
-    public List<String> getUserEmails() {
-        return this.userRepository.findAll()
-                .stream()
-                .map(UserEntity::getEmail)
-                .toList();
-    }
-
+    @Transactional(readOnly = true)
     public UserDto getUser(int id) {
         UserEntity user = this.findUserById(id);
         return toDto(user);
     }
-
+    @Transactional
     public void deleteUser(int id) {
 
         UserEntity user = this.findUserById(id);
 
         this.userRepository.delete(user);
     }
-
+    @Transactional
     public UserDto editUser(int id, UpdateUserRequest request) {
 
         UserEntity user = this.findUserById(id);

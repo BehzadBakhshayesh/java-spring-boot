@@ -83,6 +83,23 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(status).body(response);
     }
 
+    @ExceptionHandler(WeakPasswordException.class)
+    public ResponseEntity<ErrorResponse> handleWeakPasswordException(WeakPasswordException ex){
+
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+
+
+        ErrorResponse response = new ErrorResponse(
+                ex.getMessage(),
+                status.value(),
+                Map.of()
+        );
+
+        return ResponseEntity.status(status).body(response);
+
+
+    }
+
 
 
 }

@@ -13,9 +13,9 @@ import com.example.demo.dto.ErrorResponse;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
-
-import java.util.List;
 
 
 @RestController
@@ -44,12 +44,11 @@ public class UserController {
     }
 
     @GetMapping
-    public ApiResponse<List<UserDto>> getUserList() {
+    public ApiResponse<Page<UserDto>> getUserList(Pageable pageable) {
 
-        List<UserDto> users = this.userServices.getUserList();
+        Page<UserDto> users = this.userServices.getUsers(pageable);
 
-        ApiResponse<List<UserDto>> response = new ApiResponse<>();
-
+        ApiResponse<Page<UserDto>> response = new ApiResponse<>();
         response.setSuccess(true);
         response.setMessage("Users retrieved successfully");
         response.setData(users);
